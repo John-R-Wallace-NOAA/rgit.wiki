@@ -6,25 +6,30 @@
      
      
      # Worked so added roxygenize() to gitPush
+     getwd() # Check
      repoPath <- "John-R-Wallace-NOAA/rgit" 
-     gitEdit(gitPush)
+     # gitEdit(gitPush)
      gitPush(gitPush)
      update_rgit()
      
      
      # Test on PacFIN.Data.Extraction package
+     getwd() # Check
      repoPath <- "John-R-Wallace-NOAA/PacFIN.Data.Extraction"
-     # gitPush(PacFIN.Catch.Extraction, roxygenize = TRUE)  # Without 
-     gitPush(PacFIN.Catch.Extraction, roxygenize = TRUE, clean = TRUE) # or with roxygenize()'s 'clean' argument
+     gitPush(PacFIN.Catch.Extraction, PacFIN.BDS.Extraction, roxygenize = TRUE, deleteRepoAfterPush = FALSE)  # Without 
+     # gitPush(PacFIN.Catch.Extraction, PacFIN.BDS.Extraction, roxygenize = TRUE, clean = TRUE) # or with roxygenize()'s 'clean' argument
      
      
-     search() # Looking for PacFIN.Data.Extraction package to detach
-     detach(2)
+
+     detach(pos = grep("package:PacFIN.Data.Extraction", search()))
      remove.packages('PacFIN.Data.Extraction')
-     lib("John-R-Wallace-NOAA/PacFIN.Data.Extraction")
+     # detach() and remove.packages() doesn't always work correctly - somtimes need to restart R 
+     #   (and perhaps remove the package manually before the restart).
+     lib("John-R-Wallace-NOAA/PacFIN.Data.Extraction") 
+     # lib(PacFIN.Data.Extraction) # For after the restart of R.
      
      # Now help works!!!
      ?PacFIN.Catch.Extraction
-     
+     ?PacFIN.BDS.Extraction
      
      
