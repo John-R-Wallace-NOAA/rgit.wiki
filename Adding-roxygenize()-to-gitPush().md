@@ -16,7 +16,7 @@
      # Test on PacFIN.Data.Extraction package
      getwd() # Check
      repoPath <- "John-R-Wallace-NOAA/PacFIN.Data.Extraction"
-     gitPush(PacFIN.Catch.Extraction, PacFIN.BDS.Extraction, roxygenize = TRUE, deleteRepoAfterPush = FALSE)  # Without 
+     gitPush(PacFIN.Catch.Extraction, PacFIN.BDS.Extraction, roxygenize = TRUE)  # Without 
      # gitPush(PacFIN.Catch.Extraction, PacFIN.BDS.Extraction, roxygenize = TRUE, clean = TRUE) # or with roxygenize()'s 'clean' argument
      
      
